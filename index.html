@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simon Game – Vanilla JS</title>
+  <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <div style="font-size:14px; color:var(--muted); letter-spacing:.2px;">Classic Memory Game</div>
+        <div style="font-size:28px; line-height:1.1;">Simon <span>— HTML • CSS • JS</span></div>
+      </div>
+      <button id="startBtn" class="btn primary" aria-label="Start new game">Start</button>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <div class="stat" aria-live="polite" aria-atomic="true" title="Current round">
+          Round <span class="num" id="round">0</span>
+        </div>
+        <div class="stat" title="Your best run">
+          Best <span class="num" id="best">0</span>
+        </div>
+        <label class="switch" title="Strict mode: one mistake ends the game">
+          <input id="strictToggle" type="checkbox" />
+          <span>Strict</span>
+        </label>
+        <label class="switch" title="Sound on/off">
+          <input id="soundToggle" type="checkbox" checked />
+          <span>Sound</span>
+        </label>
+        <select id="speed" class="select" title="Playback speed">
+          <option value="normal" selected>Speed: Normal</option>
+          <option value="fast">Speed: Fast</option>
+          <option value="insane">Speed: Insane</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Simon game board">
+      <div class="board" id="board">
+        <button class="pad green"  data-color="green"  aria-label="Green (1)" ></button>
+        <button class="pad red"    data-color="red"    aria-label="Red (2)"   ></button>
+        <button class="pad yellow" data-color="yellow" aria-label="Yellow (3)"></button>
+        <button class="pad blue"   data-color="blue"   aria-label="Blue (4)"  ></button>
+      </div>
+      <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <p class="footer">Click pads or use keys <span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span>. Don’t miss the pattern!</p>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
